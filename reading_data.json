@@ -1,0 +1,16 @@
+{
+  "name": "Damon",
+  "books": [
+    {
+      "title": "The Shining",
+      "author": "Stephan King",
+      "genre": "Thriller",
+      "total_pages": 336,
+      "start_date": "2024-03-01",
+      "end_date": "2024-03-09",
+      "mood_start": "calm",
+      "mood_end": "thrilled",
+      "rating": 5
+    }
+  ]
+}
