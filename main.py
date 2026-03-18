@@ -26,3 +26,9 @@ user1.save()
 
 user2.show_insights()
 user2.save()
+
+# test AI mood detection
+print("\n--- Testing AI Mood Detection ---")
+b_test = Book("Gone Girl", "Gillian Flynn", "Thriller", 422)
+detected = b_test.detect_mood("I was really nervous and scared before starting this book")
+print(f"Detected mood: {detected}")

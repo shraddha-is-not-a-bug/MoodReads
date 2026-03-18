@@ -1,4 +1,6 @@
 from datetime import date
+import os
+from huggingface_hub import InferenceClient
 
 #create a class
 class Book:
@@ -15,12 +17,12 @@ class Book:
         self.mood_end = None
         self.rating = None
 
-    #define method for when the user start the book
+    #define method for when the user starts the book
     def start_reading(self, mood_start, start_date):
         self.mood_start = mood_start
         self.start_date = start_date
 
-    #define method for when the user finish the book
+    #define method for when the user finishes the book
     def finish_reading(self, mood_end, rating, end_date):
         self.mood_end = mood_end
         self.rating = rating
@@ -55,3 +57,33 @@ class Book:
         book.mood_end = data["mood_end"]
         book.rating = data["rating"]
         return book
+
+    #detect mood from a sentence using Hugging Face AI model
+    def detect_mood(self, sentence):
+
+        #connect to Hugging Face inference API using token from environment
+        client = InferenceClient(
+            provider="hf-inference",
+            api_key=os.environ["HF_TOKEN"],
+        )
+
+        #send sentence to emotion detection model and get results
+        result = client.text_classification(
+            sentence,
+            model="j-hartmann/emotion-english-distilroberta-base",
+        )
+
+        #map Hugging Face emotions to MoodReads custom moods
+        emotion_map = {
+            "joy": "happy",
+            "sadness": "sad",
+            "fear": "scared",
+            "anger": "sad",
+            "disgust": "bored",
+            "surprise": "thrilled",
+            "neutral": "calm"
+        }
+
+        #get the top detected emotion and return mapped MoodReads mood
+        top_emotion = result[0].label
+        return emotion_map[top_emotion]
